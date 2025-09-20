@@ -1,3 +1,4 @@
+import 'package:dnd_app/widgets/icon_button.dart';
 import 'package:dnd_app/widgets/progressive_text_widget.dart';
 import 'package:dnd_app/widgets/slide_fade_widget.dart';
 import 'package:flutter/material.dart';
@@ -42,10 +43,7 @@ class _LandingScreenState extends State<LandingScreen>
             children: [
               Padding(
                 padding: const EdgeInsets.only(top: 128.0, bottom: 16.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: _buildChildren(),
-                ),
+                child: Column(children: _buildChildren()),
               ),
               SizedBox.expand(
                 child: GestureDetector(
@@ -67,7 +65,7 @@ class _LandingScreenState extends State<LandingScreen>
   }
 
   List<Widget> _buildChildren() {
-    return [_buildTitle(), Spacer(), _buildFooter()];
+    return [_buildTitle(), Spacer(), _buildButton(), Spacer(), _buildFooter()];
   }
 
   Widget _buildTitle() {
@@ -85,12 +83,24 @@ class _LandingScreenState extends State<LandingScreen>
     );
   }
 
+  Widget _buildButton() {
+    final tween = Tween<Offset>(begin: Offset(0.0, -2.0), end: Offset.zero);
+
+    return SlideFadeWidget(
+      controller: _controller,
+      offsetTween: tween,
+      isVisibleAtStart: false,
+      child: CustomIconButton(),
+    );
+  }
+
   Widget _buildFooter() {
     final size = 20.0;
     final color = Colors.white;
 
     return SlideFadeWidget(
       controller: _controller,
+      offsetTween: Tween<Offset>(begin: Offset.zero, end: Offset(0.0, -2.5)),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         spacing: 16.0,
